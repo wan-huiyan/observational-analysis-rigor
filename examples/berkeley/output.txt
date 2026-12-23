@@ -1,0 +1,38 @@
+UC Berkeley graduate admissions, 1973, six largest departments
+
+1. Pooled: the finding as it is usually first stated
+   men    1198 of 2691 admitted =  44.5%
+   women   557 of 1835 admitted =  30.4%
+   gap (men minus women) = +14.2 points
+   odds ratio = 1.84  (95% interval 1.62 to 2.09)
+
+2. Within each department (check 3: split by the main structural axis)
+   dept  applicants  men apply  women apply  men admitted  women admitted    gap
+   A        933       30.7%        5.9%         62.1%           82.4%   -20.3
+   B        585       20.8%        1.4%         63.0%           68.0%    -5.0
+   C        918       12.1%       32.3%         36.9%           34.1%    +2.9
+   D        792       15.5%       20.4%         33.1%           34.9%    -1.8
+   E        584        7.1%       21.4%         27.7%           23.9%    +3.8
+   F        714       13.9%       18.6%          5.9%            7.0%    -1.1
+   ('men apply' is the share of all male applicants who chose that department)
+
+   women's admission rate is higher in 4 of 6 departments: A, B, D, F
+
+3. Adjusted for department (check 4)
+   common odds ratio (Mantel-Haenszel) = 0.90  (95% interval 0.77 to 1.06)
+   same department mix for both: men 38.7%, women 43.0%, gap -4.3 points  (95% interval -7.9 to -0.7)
+
+4. Does one department carry that result? Leave department A out
+   common odds ratio = 1.03  (95% interval 0.87 to 1.22)
+   same-mix gap = -0.1 points  (95% interval -4.1 to +3.9)
+
+What this supports
+   The pooled gap in favour of men does not survive the split by department.
+   Women have the higher rate in 4 departments of 6. The two adjusted summaries
+   disagree on whether women are ahead overall (the odds ratio interval includes no
+   difference, the same-mix gap interval does not), and that lead depends on
+   department A: without it both summaries sit at about no difference.
+   So: not 'men are favoured', and not a firm 'women are favoured' either.
+
+What it does not settle
+   Choice of department may itself be shaped by things these counts do not record.
