@@ -1,0 +1,106 @@
+---
+name: target-leakage-guard-misses-transforms-of-the-target
+description: |
+  Use when reviewing or building a regression, forecasting, BSTS or causal-inference pipeline that
+  assembles a covariate / feature / regressor list and guards against including the outcome:
+  `[c for c in x_cols if c != y_col]`, `cols.drop(target)`, `features.remove(label)`, "outcome must
+  not be a covariate", "exclude the target column". The guard drops only the exact column name, so a
+  TRANSFORM of the target (log_<target>, <target>_scaled, <target>_lag0, a ratio with the target on
+  top) slips through, gets a weight near 1.0 and contaminates the estimate, interval and p-value.
+  Also trigger when a feature-importance panel shows one covariate near 1.0 dominating everything,
+  or someone says "it makes no sense that X is the top driver of X".
+author: wan-huiyan + Claude Code
+version: 2.0.0
+---
+
+# A target-leakage guard that excludes `c != target` still leaks TRANSFORMS of the target
+
+## Problem
+
+A modeling pipeline drops the outcome from the regressor set with a guard like:
+
+```python
+x_cols = [c for c in x_cols if c != y_col]      # "outcome must not be a covariate"
+```
+
+This *looks* complete — it excludes the target. But it only excludes the **exact
+column name**. A column that is a **deterministic transform of the target** has a
+different name and sails right through:
+
+- `log_<target>` (= `log1p(y)`) — the classic. Common when a "log-transform"
+  feature/enrichment is meant to drive a *log-target* model flag but instead gets
+  auto-added to the covariate list.
+- `<target>_scaled` / standardized / Box-Cox / winsorized target.
+- `<target>_lag0`, a same-period ratio whose numerator is the target, a rolling
+  mean that includes the current period.
+
+Because such a column is a monotone (often near-linear) function of `y`, the model
+fits it a weight ≈ 1.0 and it **trivially explains the outcome**. This is **target
+leakage**, and it does not stay contained to a feature-importance display: in a
+forecasting / BSTS / causal pipeline it makes the **counterfactual near-perfect**,
+so the **effect estimate, confidence interval, and p-value for the entire run are
+contaminated**. The headline number looks fine; only a per-covariate weight view
+exposes it.
+
+## Trigger conditions
+
+- You see `!= y_col` / `drop(target)` / `remove(label)` / "exclude the outcome"
+  as the ONLY leakage guard when finalizing covariates/features.
+- A transform-of-the-target column (`log_<target>`, scaled/lagged/ratio) can enter
+  the feature set — especially via an "auto-add all generated/enrichment columns"
+  step that doesn't distinguish target-transforms from real features.
+- A per-feature weight / SHAP / importance view shows ONE feature ≈ 1.0 dominating
+  the rest by ~100×.
+- A user/advisor says "it makes no sense that <feature> drives <the same quantity>".
+- The same `!= target` guard is **copy-pasted across many sites** (assembly,
+  validation, decomposition, the cloud worker, the SCA/sweep path) — none upgraded.
+
+## Solution
+
+1. **Exclude target TRANSFORMS, not just the raw target name.** Minimum: also drop
+   `f"log_{y_col}"`. Better: derive the full set of target-transform columns from
+   wherever transforms are defined (e.g. the enrichment catalog — every
+   log/scale transform whose `source_col == y_col`), so future transforms are
+   covered automatically.
+2. **Don't auto-add a target-transform column to the feature set at all.** A
+   "log-transform of the outcome" feature should feed a *log-target* model flag
+   (fit on `log1p(y)`), not the regressor list. Fix it at the source (the auto-add
+   step), so it never enters the saved config.
+3. **Defense-in-depth at the fit**, not only at assembly — already-saved configs
+   carry the leaked column; filter target-transforms again right before the fit so
+   re-runs of an old contaminated config are safe.
+4. **Fix in one place, then grep every sibling.** This guard is almost always
+   duplicated; upgrade ALL of them (a shared `is_target_transform(col, y_col)`
+   helper / exclusion set beats N copies of `!= y_col`).
+5. **Flag the contaminated runs.** Any run whose config already includes the
+   leaked column has a corrupted effect estimate — it must be RE-RUN without it;
+   patching the guard does not retroactively clean stored results.
+
+## Verification
+
+- Re-fit on a config that previously leaked: the dominant ≈1.0 weight is gone and
+  the genuine covariates carry the signal; the effect estimate / CI / p-value
+  change (they were contaminated before).
+- Grep the codebase: every covariate-finalization site excludes target transforms,
+  not just `!= y_col`.
+- A regression test that puts `log_<y_col>` in `x_cols` asserts it is dropped
+  before the fit at each layer.
+
+## Notes
+
+- The fix is cheap; finding the bug is not — the guard reads as correct and the
+  headline numbers look plausible. A per-feature weight view (or "why is X the top
+  driver of X?" intuition) is the reliable detector.
+- Distinct from generic train/test leakage: here the leaked feature is in the SAME
+  rows as the target, a transform of it — the model is partly regressing y on y.
+- Other quiet feature and label integrity traps: a
+  [NULL bucket hiding progressors](../measure-snapshot-feature-pit-leak-rate-from-history/references/null-bucket-hides-progressors-in-snapshot-training.md),
+  and a sentinel value (999) satisfying a "greater than" bucket test.
+
+## Example (made-up numbers)
+
+A causal-impact pipeline ran `x_cols = [c for c in x_cols if c != y_col]`. A "log of the outcome"
+enrichment had added `log_<target>` to `x_cols`, and the guard missed it. The fitted weight for that
+one column was about 1.0 while every real covariate sat near 0.01, so the effect estimate, interval
+and p-value of the whole run were contaminated. It stayed invisible until a per-covariate weights
+panel showed it.

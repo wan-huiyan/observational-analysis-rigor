@@ -1,0 +1,78 @@
+# Validate a coverage-limited join is unbiased before trusting its estimate
+
+**Read this when** a join, bridge table or partial instrumentation lets you see the outcome for only part of the population.
+
+## Problem
+
+You need an outcome or attribute that lives on a related entity, but the link is **coverage-limited**
+— identity resolution is fuzzy, the primary record lacks a foreign key, a bridge table only covers
+some rows, or instrumentation/response is partial. You can only observe the quantity on the matched
+subset. Two instinctive moves are both wrong:
+
+- **Impute unmatched rows as null/negative/absent** → undercounts the numerator (the unmatched rows
+  had outcomes too; you just can't see them).
+- **Report the matched-subset rate as the population rate** → silently biased *if coverage is
+  non-random* (e.g. matched rows skew toward further-along / more-engaged / higher-income entities).
+
+The coverage % alone doesn't tell you which. "75% coverage" could be perfectly unbiased or badly
+skewed — you have to *check*.
+
+## Context / Trigger conditions
+
+- A join/`LEFT JOIN`/bridge that resolves only part of the population and you're about to compute a
+  rate over the matched subset.
+- The primary record has no FK to the entity you need (so you hunted for a peripheral child table
+  that carries both keys — e.g. a supporting-documents / events / junction table).
+- You're deciding whether to invest in rebuilding full linkage (expensive, error-prone) vs. accept
+  the partial bridge.
+- A cross-cohort / cross-cycle / cross-segment estimate where one slice has full coverage and another
+  only has the partial bridge.
+
+## Solution
+
+**1. Find the peripheral bridge (if the FK is missing).** When the primary record carries no FK to the
+target entity, scan sibling/child tables for one holding *both* keys (`grep` INFORMATION_SCHEMA for
+the two id columns co-occurring). A junction/child table is often a usable bridge even when the parent
+isn't linked — but it inherits that table's coverage (only rows that produced a child record).
+
+**2. Get an INDEPENDENT full-coverage reference for the same quantity.** The check needs a benchmark
+you trust at ~100%. Sources, in order of preference:
+   - A different slice/cohort where full linkage *does* exist (e.g. a recent cycle covered by a
+     complete identity graph while the older cycle only has the bridge).
+   - An aggregate control total from an authoritative source (a reported order count, a billing
+     total, a source-system COUNT).
+   - The same population via a second, independent linkage path.
+
+**3. Compare the bridged-subset rate to the full-coverage reference.**
+   - **Match (within noise)** → the missingness is ~ignorable for *this* outcome (MAR). Report the
+     restricted estimate, state the coverage explicitly ("N=X of Y, ~C% coverage, verified unbiased
+     against <reference>"). Do NOT rebuild linkage you don't need.
+   - **Diverge** → coverage is informative (MNAR); the restricted rate is biased in the direction of
+     who-gets-matched. Either recover the missing linkage, or report a **bound** (e.g. assume the
+     unmatched are all-0 / all-1 for a worst/best case) rather than the point estimate.
+
+**4. Never let the coverage gap masquerade as a real signal.** If you skipped the check and imputed
+unmatched-as-negative, a coverage difference *between segments* will look like an outcome difference.
+Segment A at 90% linkage and segment B at 50% linkage will show a fake gap purely from coverage.
+
+## Verification
+
+The MAR check *is* the verification. Additionally: report the covered-N alongside the rate (not just
+the %); confirm the reference is genuinely independent of the bridge (not the same join relabeled);
+if no independent reference exists, mark the estimate **coverage-limited / unverified** rather than
+asserting it.
+
+## Notes
+
+- This is the descriptive-analysis sibling of feature-join-path coverage decisions — but the question
+  is different: not "which path / take the union" but "is the *only* available partial link unbiased
+  for my estimate."
+- Works for any partial-observation setting: record linkage, tracking-pixel coverage, survey response,
+  instrumented-vs-uninstrumented users, matched-cohort studies.
+- The reference must be *independent*. Benchmarking a bridge against itself (or against a subset of the
+  same join) proves nothing.
+
+## References / See also
+
+- [rebuild a transient-state cohort from history](../../rebuild-transient-state-cohort-from-history/SKILL.md) — related snapshot-vs-history censoring trap.
+- Missing-data taxonomy: MCAR / MAR / MNAR (Rubin 1976) — the check above distinguishes MAR-enough from MNAR empirically.

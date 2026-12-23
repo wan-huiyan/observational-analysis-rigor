@@ -1,0 +1,61 @@
+# Candidate ML feature, snapshot source, no history table: derive from the anchor, else treat the ablation as an upper bound
+
+**Read this when** a candidate model feature comes from a current snapshot and has no history table.
+
+## Problem
+A candidate feature comes from a **current snapshot** (one row per entity, latest value). There is no
+history/CDC table for the field, so its **as-of-target_date** value can't be reconstructed. Joining
+the snapshot onto historical training rows back-applies *today's* value — if the field is set or
+revised at/after the outcome, that's a **leak** that inflates the feature's apparent lift. Two cases
+resolve differently, and conflating them either kills a usable feature or ships a leaky one.
+
+## Context / Trigger Conditions
+- Scoring a snapshot field (account/lead/CRM) as a model feature; no `*_history` / `*_audit` / `*_cdc`
+  table exists for it (or the history table is a stub — e.g. a 100-row single-day export).
+- The candidate shows a strong incremental gradient and you suspect part of it is post-outcome.
+- Someone proposes a naive with-vs-without retrain to "prove" the feature's value.
+- The attribute is **time-varying** (age, tenure, days-since-X, account state) but stored as a single
+  recomputed number.
+
+## Solution
+
+### Branch 1 — an immutable anchor exists → DERIVE, don't reconstruct (no history table needed)
+If the time-varying attribute has an **immutable underlying anchor**, compute the as-of-T value from
+the anchor at the target date — PIT-exact, no history required:
+- age → `DATE_DIFF(target_date, birthdate, YEAR)` (birthday-aware), NOT the stored `age` column.
+- tenure / days-since → `DATE_DIFF(target_date, created_date / first_seen)`, gated `anchor <= T`.
+
+**Prefer the derived value over the stored snapshot** — the stored snapshot is usually recomputed and
+stale. Diagnose it: compute how often the stored value matches (a) today and (b) the value-at-creation.
+If it matches *neither* well, it's a leaky moving snapshot. Encode missing
+as an explicit `*_unknown` category + an `is_*_known` indicator (missingness is often informative);
+never 0/mean-impute a derived attribute.
+
+### Branch 2 — no anchor AND no history → PIT-UNSATISFIABLE → the ablation is an UPPER BOUND
+If the value can't be derived from an anchor and has no history table, you **cannot** strip the leak.
+Critically:
+- **A naive with/without ablation REPRODUCES the leak** and reports the lift as an **inflated upper
+  bound**, not production lift. Do not read it as "the gain we'll get."
+- **Bound, don't assume.** A subpopulation that structurally *can't* carry the post-outcome update
+  (e.g. started-but-never-converted still has the field) rules out a *total* leak — but does NOT bound
+  the inflation in the outcome-positive cell. Check whether the field's *magnitude* differs by outcome
+  (if mean-when-present is ~equal across converted/not, the leak is in *presence*, not value).
+- **Asymmetric decision rule:** small gain even at the inflated upper bound → **DROP** (leaky,
+  account-grain, no PIT path). Large gain → **do NOT ship the leaky version**; productionize only
+  after securing point-in-time data first — concrete ask to data-eng: add the field to source-system
+  field-history tracking (CDC) so future rows are PIT-reconstructable.
+- Encode value-when-absent as **NULL, not 0**, so the tree separates no-record / not-yet-set /
+  has-value (don't collapse structural-absence into a real 0).
+
+## Verification
+- Branch 1: the stored snapshot matches neither today nor creation-time (proves it's a moving
+  snapshot); the anchor-derived value is monotonic-correct as-of T and needs no history table.
+- Branch 2: you can state *why* the ablation lift is an upper bound (the leak you can't remove), and
+  the decision (drop / secure-PIT-first) follows the asymmetric rule rather than the raw ΔAUC.
+
+## Notes
+- The two branches are the whole decision: *can I derive the as-of-T value from an immutable anchor?*
+  Yes → derive (cheap, exact). No → it's an upper-bound ablation + an asymmetric ship/drop rule.
+- See also: [measure the leak rate](../SKILL.md). Before deciding, test whether the value was present
+  before the record was created: that proves or disproves back-stamping. Do not drop a feature for low
+  coverage before this point-in-time triage.

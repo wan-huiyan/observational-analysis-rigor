@@ -1,0 +1,82 @@
+# Differentiator scoping — define by provenance, not by the broad signal
+
+**Read this when** a deliverable is meant to show what only you can see, and the category is being defined by concept rather than by data source.
+
+## Problem
+
+When the goal of a piece of work is to **highlight a differentiator** — what
+your team / product / dataset has that someone else doesn't — the foundational
+decision is *what counts* as that differentiator. The natural move is to define
+the category by its **broad concept**: "behaviour", "engagement", "AI-powered",
+"real-time", "first-party". That definition is clean and easy to agree to.
+
+It is also the wrong cut. A differentiator claim is about **provenance** — the
+*source* of the thing, not the *concept* of the thing. A concept-based
+definition will quietly sweep in items that genuinely match the concept but are
+**sourced from exactly the system the competitor already has**. Badge those as
+"our unique strength" and the client can fairly answer: *"we already had that."*
+
+The conflation is hard to see because the concept word and the
+differentiator claim feel like the same set — but they aren't.
+
+## Context / Trigger conditions
+
+- A user / client / stakeholder asks to "highlight our strength", "show our
+  differentiator", "surface what we have that the other agency / competitor / prior
+  vendor doesn't", "lead with our unique value".
+- You are in brainstorming / requirements / taxonomy design and about to **lock
+  the definition** of the category, filter, tag, or tier the deliverable hangs on.
+- You are choosing between a "broad" and a "narrow" definition and the broad one
+  looks cleaner / is the recommended-looking option.
+- An advisor or reviewer says the scope answer "conflates source with signal",
+  "over-claims the differentiator", or "the framing is source-specific but the
+  definition isn't".
+
+## Solution
+
+1. **Separate the two dimensions explicitly.** For the category in question, name:
+   - **Signal / concept** — what the thing *is* (the broad idea).
+   - **Provenance / source** — *where the data comes from* / *who can observe it*.
+   These are different axes. The differentiator lives on the provenance axis.
+
+2. **Run the leak test.** Try to name one item that **matches the concept** but
+   is **sourced from the thing the competitor already has**. If you can — the
+   concept-based definition is leaking, and badging that item as "our
+   differentiator" is an over-claim.
+
+3. **Define the category on provenance.** Cut the scope by *what only we can
+   see / produce*, not by the broad concept. If the concept genuinely spans both
+   provenances and both are valuable, the honest resolution is usually a
+   **two-tier split**: a strict "core differentiator" tier (provenance = ours
+   alone) plus a broader "supporting" tier (real, but shared provenance) —
+   labelled honestly so the supporting tier is never sold as the unique thing.
+
+4. **Re-ask the scoping question with the source dimension made explicit.** If
+   you already asked and got a concept-based answer, that answer was made
+   *without the source dimension on the table* — it doesn't count as informed
+   consent to the conflation. One extra clarifying round-trip is far cheaper than
+   shipping a mislabeled differentiator to a client who will notice.
+
+## Verification
+
+- Every item inside the "differentiator" category passes the leak test: none of
+  them is sourced from what the competitor already has.
+- If a two-tier split was used, the supporting tier is labelled with its true
+  provenance and is never referred to as the unique strength.
+- The person who asked can articulate *why* each tier is or isn't the
+  differentiator — in provenance terms, not concept terms.
+
+## Notes
+
+- The tell: the **concept word** ("behaviour", "engagement", "AI", "real-time")
+  and the **differentiator claim** ("what others don't have") name different
+  sets. Whenever a task pairs a broad concept with a "this is what makes us
+  different" goal, suspect the gap.
+- This is a brainstorming / scoping-time skill — it fires *before* implementation.
+  Catching it after the taxonomy ships means re-cutting everything downstream.
+- Honest labelling beats a bigger-looking category. A smaller, provenance-true
+  differentiator that survives "we already had that" is worth more than a broad
+  one that doesn't.
+- Related: a two-tier split is also the honest move when a metric or claim mixes
+  strong and weak evidence — see [range framing](single-anchor-point-estimate-needs-range-framing.md)
+  for the dashboard-copy sibling of "don't let a clean framing overclaim".
