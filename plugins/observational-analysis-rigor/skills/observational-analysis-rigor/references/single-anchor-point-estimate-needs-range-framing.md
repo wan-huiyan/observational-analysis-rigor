@@ -4,7 +4,7 @@
 
 ## Problem
 
-"Engaged customers renew at 6x the rate of silent ones" comes from one query on one date.
+"Engaged customers renew at 5x the rate of silent ones" comes from one query on one date.
 The headline implies a stable property of the group. For many rates and lifts it is a property
 of the scoring date: run the same query at another point in the same cycle and the answer
 moves, sometimes several-fold, sometimes to the other side of the baseline. "Would you tell us
@@ -31,7 +31,7 @@ across a full cycle is better). Retrofitting a range onto a shipped card is pain
 
 ## Step 3: write the copy (numbers made up)
 
-- Stable, still dated: "Engaged customers renew at about 30% against 10% for silent ones (autumn cycle, early check)."
+- Stable, still dated: "Engaged customers renew at about 30% against 6% for silent ones (autumn cycle, early check)."
 - Range: "2x to 5x the rate of silent customers (varies by month; 5x is the early peak)."
 - Anchor-fragile: "About 5x at the first measurement, about 2x a month later. A direction, not a fixed multiplier."
 - Direction-fragile: "Below baseline at four of five check-ins, above it at one. The risk framing holds in direction; the size depends on the date."

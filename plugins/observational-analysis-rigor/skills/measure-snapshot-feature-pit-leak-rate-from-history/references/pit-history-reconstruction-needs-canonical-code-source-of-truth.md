@@ -62,5 +62,5 @@ comparison unresolved.
 
 ## When not to apply it
 
-Row counts with no status grouping; grouping done by a published view you select from; projects with
+Row counts with no status grouping; snapshot-only queries (same risk, lower stakes); grouping done by a published view you select from; projects with
 no canonical constants (then verify the headline by independent re-derivation instead).

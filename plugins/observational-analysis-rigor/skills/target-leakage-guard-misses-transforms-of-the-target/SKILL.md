@@ -1,14 +1,12 @@
 ---
 name: target-leakage-guard-misses-transforms-of-the-target
 description: |
-  Use when reviewing or building a regression, forecasting, BSTS or causal-inference pipeline that
-  assembles a covariate / feature / regressor list and guards against including the outcome:
-  `[c for c in x_cols if c != y_col]`, `cols.drop(target)`, `features.remove(label)`, "outcome must
-  not be a covariate", "exclude the target column". The guard drops only the exact column name, so a
-  TRANSFORM of the target (log_<target>, <target>_scaled, <target>_lag0, a ratio with the target on
-  top) slips through, gets a weight near 1.0 and contaminates the estimate, interval and p-value.
-  Also trigger when a feature-importance panel shows one covariate near 1.0 dominating everything,
-  or someone says "it makes no sense that X is the top driver of X".
+  Use when reviewing or building a regression, forecasting, BSTS or causal-inference pipeline whose
+  covariate list guards against the outcome by name: `[c for c in x_cols if c != y_col]`,
+  `cols.drop(target)`, `features.remove(label)`, "outcome must not be a covariate", "exclude the
+  target column". A TRANSFORM of the target (log_<target>, _scaled, _lag0, a ratio) slips through.
+  Also when one covariate's importance or weight is near 1.0 and dominates everything, or someone
+  says "it makes no sense that X is the top driver of X".
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

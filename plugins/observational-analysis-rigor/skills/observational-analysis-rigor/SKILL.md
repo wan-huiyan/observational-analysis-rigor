@@ -11,7 +11,8 @@ description: |
   a finding reaches a stakeholder. Also for: "X does not predict Y" (a null), a rank chart in an
   impossible order, "why a 14-day window?", a join that covers only part of the rows, a number that
   changes with the as-of date, a held-out metric that just clears its target, adding a sharp/broad
-  cohort to a total, "the chart still shows the old figure". Sister skills and reference files go
+  cohort to a total, "the chart still shows the old figure", keeping only results
+  stable across a threshold sweep, defining "our differentiator". Sister skills and reference files go
   deeper on each check.
 author: wan-huiyan + Claude Code
 version: 2.0.0

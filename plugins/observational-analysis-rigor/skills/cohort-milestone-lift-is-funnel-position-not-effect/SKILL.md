@@ -2,15 +2,13 @@
 name: cohort-milestone-lift-is-funnel-position-not-effect
 description: |
   Use when a cohort defined by a LATE-funnel milestone (form completed, trial started, first
-  payment made, event attended, document received, onboarding finished) shows a strong raw outcome "lift"
-  and someone wants to target or nudge it: "completers convert way higher, let's target them",
-  "paid-once users stay at 90% so first payment is our best signal", "event attendees are 5x, build the
-  card". The raw gap is usually funnel position plus composition, not effect. Decisive test: hold
-  the confounders fixed in BOTH arms; a sign that flips across strata is the fingerprint. Also use
-  to break a funnel down by a segment and find WHERE it acts, to check whether a ranking by rate
-  has a real within-level residual or just mirrors level / stage / tier, and before turning a real
-  early-stage lift into "prioritize this segment" ("these leads convert best, focus on them",
-  "but doesn't that product only take a few?").
+  payment, event attended, document received, onboarding finished) shows a big raw "lift" and
+  someone wants to act on it: "completers convert way higher, let's target them", "paid-once users
+  stay at 90% so first payment is our best signal", "event attendees are 5x, build the card", "add
+  that milestone as a feature, the lift is huge". Also to break a funnel down by a segment and find
+  WHERE it acts, to check whether a ranking by rate has a real within-level residual, and before
+  turning an early-stage lift into "prioritize this segment" ("these leads convert best, focus on
+  them", "but doesn't that product only take a few?").
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

@@ -4,7 +4,7 @@
 
 ## Problem
 You are handed several "X% never convert" numbers for the same funnel state and they disagree by
-1–2 orders of magnitude (e.g. *"95% of started-not-finished records never move"* vs *"60% never
+a large factor (e.g. *"95% of started-not-finished records never move"* vs *"60% never
 finish"*, made-up numbers). The instinct is "one of these is wrong" or "they contradict."
 Usually **none is wrong** — they measure the rate after observing the pool **at different times**,
 and a near-absorbing state's residue rate is dominated by *observation time*, not by the intervention.

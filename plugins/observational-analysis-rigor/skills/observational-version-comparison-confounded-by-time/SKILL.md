@@ -2,14 +2,11 @@
 name: observational-version-comparison-confounded-by-time
 description: |
   Use when asked to COMPARE performance, cost, speed or quality across model versions (an older vs a
-  newer LLM release), app, prompt or config versions, or any setting switched once, using
-  OBSERVATIONAL usage logs, analytics or a dashboard. The version is almost always collinear with
-  time, so any difference is confounded by everything else that changed. Trigger when: building or
-  reviewing a "compare versions" chart or a model/effort/version breakdown; about to label a bar
-  "v2 is faster / cheaper / better" from logs; a stakeholder asks "is the new model performing
-  better?"; re-scoring the same cohort with a newer model, or the new model's top bucket converts at
-  100%. Fix: show a breakdown over time, put the confound on the view, strip superlatives, and point
-  to a controlled eval as the only performance verdict.
+  newer LLM release), app, prompt or config versions, or any setting switched once, from
+  OBSERVATIONAL usage logs, analytics or a dashboard. Trigger when: building or reviewing a "compare
+  versions" chart or a model/effort/version breakdown; about to label a bar "v2 is faster / cheaper
+  / better" from logs; a stakeholder asks "is the new model performing better?"; re-scoring the same
+  cohort with a newer model, or the new model's top bucket converts at 100%.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

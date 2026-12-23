@@ -1,15 +1,13 @@
 ---
 name: rebuild-transient-state-cohort-from-history
 description: |
-  Use when a rate is read from a current-state snapshot. Main case: a "records CURRENTLY in a
-  pending state -> did they advance?" cohort built with `WHERE status = X` comes back implausibly
-  near zero (leads 'contacted' -> converted, tickets 'in progress' -> resolved, trials 'active' ->
-  paid). A snapshot only keeps records still in X, so filtering on it conditions on the outcome not
-  having happened. Fix: rebuild the cohort as ever-entered-X from the status-history or event log.
-  Also use when: an accept, win or conversion rate comes from an upserted table that drops losers
-  faster than winners (a rate that looks suspiciously high or clean); "X% never convert" figures
-  disagree wildly, or "95% never move" is used as a baseline; a per-stage cohort takes each
-  entity's first row in a daily panel and the effect comes out flipped or null.
+  Use when a rate is read from a current-state snapshot: a "records CURRENTLY pending -> did they
+  advance?" cohort built with `WHERE status = X` comes back implausibly near zero (leads 'contacted'
+  -> converted, tickets 'in progress' -> resolved, trials 'active' -> paid). Fix: rebuild it as
+  ever-entered-X from the history or event log. Also when an accept, win or conversion rate from an
+  upserted table looks suspiciously high or clean; "X% never convert" figures disagree wildly, or
+  "95% never move" is used as a baseline; a per-stage cohort takes each entity's first row in a
+  daily panel and the effect comes out flipped or null.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

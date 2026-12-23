@@ -47,6 +47,8 @@ move them). Present them as targeting, and put any causal claim behind a holdout
 
 - If composition was present, within-level cells disagree with the pooled figure. If they agree, say
   composition was not the issue.
+- Before calling a segment null, cut it by level: a flat pooled figure can hide a clear gradient
+  inside one level.
 - Name the one transition that carries most of the effect.
 - Re-derive one cell with a standalone GROUP BY, outside your pipeline: it must match exactly.
   Numerator and denominator pairing is easy to get wrong.

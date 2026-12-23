@@ -4,14 +4,12 @@ description: |
   Turn "what can we DO to move users from funnel stage A to stage B" into ACTIONABLE LEVERS, not
   correlates. Use when: (1) asked how to get more people from <stage A> to <stage B>
   (stalled->submitted, signup->activate, trial->paid, cart->checkout): "what moves them from X to
-  Y", "which behaviors drive conversion", "give me the levers"; (2) about to rank levers by raw or
-  adjusted lift from an event table; (3) the strongest lever is part of the transition itself
-  (uploading a required document to submit); (4) a negative or null raw association turns positive
-  once you control stage or level (Simpson); (5) VERIFYING a shipped "N times more likely if they do
-  Y AFTER event X" claim whose query never joins each unit's own X date; (6) the anchor is a
-  rewritable milestone date that may postdate the outcome. Fix: a de-leaked forward-gap test:
-  predictor in an EARLY window, outcome in a LATER gap-separated window, among units still
-  un-transitioned at the gap boundary. Survives = lever; evaporates = intent marker.
+  Y", "which behaviors drive conversion", "give me the levers", "rescue abandoned carts or
+  applications"; (2) about to rank levers by raw or adjusted lift from an event table; (3) the
+  strongest lever is part of the transition itself (uploading a required document to submit); (4) a
+  negative or null raw association turns positive once you control stage or level (Simpson); (5)
+  VERIFYING a shipped "N times more likely if they do Y AFTER event X" claim; (6) the anchor is a
+  rewritable milestone date that may postdate the outcome.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

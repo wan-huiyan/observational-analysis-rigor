@@ -9,8 +9,10 @@ description: |
   page", "independently triple-check this", or hands you a verification handoff. Also when deferred
   cohorts were recorded as "no retract", when a finding sits on a snapshot-vs-history layer, when a
   retraction's stated reason needs its own check, when your recomputed number matches and you are
-  about to call it confirmed, when you are about to prompt a checker with the number you read, or
-  when someone asks to make an existing number bigger or into a chart.
+  about to call it confirmed, when you are about to prompt a checker with the number you read, when
+  someone asks to make an existing number bigger or into a chart, when two compared sizes come from
+  different code ("the error is bigger than the effect"), or when building a judge or linter that
+  checks an output against its input.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---
@@ -52,14 +54,15 @@ know it.
 2. **One subagent per question, in parallel, with self-contained prompts.** Include the snapshot
    caveat in full; the instruction "do not trust any finding doc or prior probe file, re-derive every
    number from the live database"; an order to report raw numbers (rate, N, interval), not
-   conclusions; and pointers to tables and query code (they must confirm every name). Do **not** put
+   conclusions; and pointers to tables and query code, including how to recover removed query code with
+   `git show <commit>^:<path>` (they must confirm every name). Do **not** put
    the published number in the prompt:
    [blinded re-derivation](references/blind-rederive-pass-when-orchestrator-already-read-the-answer.md).
 3. **Probe each headline three ways:** the serving or feature table; a point-in-time rebuild from
    history; a join straight to the source system, bypassing the derived layer. Agreement is evidence.
    **Disagreement is the finding**: report it, do not average it. Do the same for membership (a bridge
    table and an independent flag).
-4. **Replicate at two or more dates,** including a genuine earlier cycle if history allows. A result
+4. **Replicate at two or more dates,** the published one among them, including a genuine earlier cycle if history allows. A result
    that holds on one date only is not verified.
 5. **You synthesise; a subagent never gives the verdict.** Check that the raw numbers reconcile (the
    constructible cohort must fit inside the cohort measured in question 1). Get a second opinion

@@ -94,7 +94,7 @@ is exactly equivalent to "∃ a change after target_date" and is cheap.
    this is the exact intuition the audit exists to overturn.
 3. **Row-level modstamp is a LOOSE upper bound for non-historied fields.** `last_modified_date >
    target_date` bounds the leak (the row was touched after target_date) but is usually uninformative
-   (rows are modified for many reasons — often most of them). Use it to confirm "can't rule leakage out," not to
+   (rows are modified for many reasons, so often most rows have been touched). Use it to confirm "can't rule leakage out," not to
    tighten.
 4. **Leak RATE ≠ model-performance impact.** The rate measures correctness (how many rows carry a future
    value), not AUC delta (depends on feature importance + how different the leaked value is). Quantifying

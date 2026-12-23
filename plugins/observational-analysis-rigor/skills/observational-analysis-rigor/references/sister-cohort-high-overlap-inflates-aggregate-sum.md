@@ -16,7 +16,7 @@ The naive extension is `M += size(C')`. The trap:
 - **Low overlap (<30%)**: defensible. The disclaimer covers it. Readers
   intuitively read "across cohorts" as "if an entity is in 2 cohorts it
   counts twice". Real new members from C' justify the inclusion.
-- **High overlap (>70%)**: **misleading**. C' contributes ~0% new members
+- **High overlap (>70%)**: **misleading**. C' contributes few new members
   to the pool but inflates the metric by ~size(C'). The disclaimer no
   longer covers it because reasonable readers don't expect a sister
   cohort to be almost entirely redundant. The headline metric grows visibly without
@@ -85,7 +85,7 @@ side regardless of C's size.
 ```python
 # Cohorts may overlap; the total is labelled "across cohorts", not "deduped".
 # c_prime is DELIBERATELY EXCLUDED: it is an alternate framing of the same
-# pool as cohort c (>90% overlap when introduced), so adding it would inflate
+# pool as cohort c (about 90% overlap when introduced), so adding it would inflate
 # the headline with near-duplicates. Cross-cohort dedup: see follow-up issue.
 worklist_total = sum(
     v for v in [

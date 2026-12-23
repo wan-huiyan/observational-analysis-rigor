@@ -1,17 +1,12 @@
 ---
 name: data-provenance-verifier
 description: |
-  Verify that external data files in a repository are genuine (not fabricated or hallucinated
-  by an AI agent). Use this skill whenever you encounter data files from external sources
-  (CSV, JSON, Excel) that were committed by an automated process or a previous AI session.
-  Also use when the user asks to "check data", "verify data sources", "audit data files",
-  "check if this data is real", or when you notice data files without clear provenance
-  documentation. Trigger proactively when inheriting a codebase with data/ directories
-  containing external datasets (weather, search trends, economic indices, etc.) — these
-  are the highest-risk files for AI fabrication. Also trigger when the user asks to add
-  a .provenance.md file or document where data came from. It compares each file with a
-  fresh copy from its source and answers matches, differs or cannot tell; it never
-  replaces or overwrites a data file.
+  Verify that external data files in a repository are genuine, not fabricated by an AI agent. Use
+  when data files from outside sources (CSV, JSON, Excel: weather, search trends, economic indices)
+  were committed by an automated process or an earlier AI session; when the user says "check data",
+  "verify data sources", "audit data files" or "check if this data is real"; when you inherit a
+  data/ directory with no clear provenance; or when asked to add a .provenance.md file or record
+  where data came from. Answers matches, differs or cannot tell; never overwrites a data file.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---

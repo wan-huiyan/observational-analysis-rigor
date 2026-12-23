@@ -4,12 +4,8 @@ description: |
   Use when testing whether two binary levers or signals SYNERGIZE: "do A and B together beat the sum
   of their parts", "is the combination super-additive", "do the two signals interact", "do they
   stack / compound", "the interaction dissolves under controls", "joint cell beats the additive
-  baseline", on a 2x2 of a binary outcome (convert, retain, click). Two traps flip the verdict:
-  synergy depends on the scale (a real gap on the probability scale can be exactly zero on the
-  odds scale), and a pooled difference-in-differences that disappears under a control can be a
-  Simpson artifact when one stratum sits near a rate ceiling. Fit the odds-scale interaction AND
-  report the additive contrast AND stratify before pooling; report the high-yield segment
-  separately from the synergy claim.
+  baseline", on a 2x2 of a binary outcome (convert, retain, click). The verdict can flip with the
+  scale (probability or odds) and with pooling across a stratum near its rate ceiling.
 author: wan-huiyan + Claude Code
 version: 2.0.0
 ---
