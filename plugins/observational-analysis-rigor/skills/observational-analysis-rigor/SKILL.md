@@ -118,7 +118,7 @@ observable). It is your own extraction dropping rows it should have had.
 code, as a test — not by eye:
 
     assert n_parsed_exposures == raw.count("<the marker>")   # e.g. 50 == 50
-    assert n_parsed_outcomes  == raw.count("<the marker>")   # e.g. 168 == 168
+    assert n_parsed_outcomes  == raw.count("<the marker>")   # e.g. 200 == 200
 
 A typical case: a log parser silently skips records whose format omits an optional clause, so
 whole blocks go missing. The totals still look plausible, and the thinner exposed group makes a

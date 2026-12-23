@@ -18,7 +18,7 @@ entirely noise + composition.
 - A ranked, confounded cohort/segment metric asked to be made "actionable" or "a lever."
 - A known confounder you can stratify on (account level, funnel stage, product tier, vintage).
 - Small data: the **numerator** (outcome events) is tiny even when the population looks fine
-  (e.g. 60–200 members but only 7–48 outcome events each).
+  (say 50–250 members but only 5–40 outcome events each; made-up numbers).
 - ≥2 time anchors / snapshots of the same cohort available.
 
 ## Solution — the three legs, in order
