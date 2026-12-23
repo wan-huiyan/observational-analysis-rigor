@@ -44,6 +44,9 @@ gradient. Clean the cohort, then decompose, then de-confound, then interpret.
    tail and the lift inverts as an artifact. (A re-writable milestone date also leaks post-outcome
    activity into a "pre-milestone" window — anchor on an immutable-upstream event and verify it
    precedes the outcome.)
+   **The same probe sizes any window.** Before choosing 7, 14 or 30 days, read the p50 and p70 of
+   the event lag. A window that sees under half the events needs extending, or a caveat beside the
+   metric saying what share it captures.
 
 3. **Decompose every pooled rate by the dominant structural axis before believing a gradient.** A
    pooled rate is a weighted mix; a "gradient" across some other variable is often that variable
@@ -75,12 +78,16 @@ gradient. Clean the cohort, then decompose, then de-confound, then interpret.
    second way** (different source table, join path, or grain) — and for the highest-stakes headline,
    a third — and confirm they agree before it ships. Independent constructions landing on the same
    value is the evidence; a single construction is a hypothesis. Report SQL, denominators, coverage,
-   and the **as-of date** per headline.
+   and the **as-of date** per headline. Keep the
+   published number out of the prompt of whoever re-derives it, and check the label, cohort and
+   denominator, not only the digits.
 
 8. **Write the honest ledger — retire / reframe / reproduces.** For each prior figure in
    circulation, state a verdict (retire = artifact/leak; reframe = right direction, wrong
    denominator/anchor, give the corrected value; reproduces = re-derived clean) with the
    replacement. State every rate's as-of date; keep protected attributes aggregate-only.
+   **Before quoting one rate or lift as a headline, run it at three or more dates in the cycle.** If it
+   moves by more than about 20%, quote the range; if its direction flips, say so.
 
 9. **Ship the correction to every RENDERED surface — the ledger isn't shipped until the surfaces match.**
    Steps 1–8 make the *finding* true; this makes the *shipped surfaces* true. Editing the sentence that
@@ -145,6 +152,7 @@ the two disagree about which individual rows were exposed.
 | A raw effect is negative/null but "should" be positive | Simpson — control the axis, it may flip (steps 3–4). |
 | "The error/movement is bigger than the object" (a thin margin) | Are both numbers in the same frame? A correction applies to sizes as well as positions; publish the ratio ([why](../finding-verification-live-bq-triple-probe/references/two-quantities-compared-must-share-a-frame.md)). |
 | "The tuned model clears the target on the held-out set" | Was the cut chosen after someone saw held-out outcomes? That is a fit, not a measurement: ask for the honestly-chosen value beside it, and for how many looks the held-out set has had ([why](references/held-out-cut-tuned-on-its-own-errors-manufactures-the-lift.md)). |
+| A low-score group beats a high-score group on a cumulative rate | Was a cohort filter widened while the event or stage source kept a different period? Check the scope of every step ([why](references/cohort-broadening-event-source-scope-leak.md)). |
 | "I fixed the number" (edited the text) | Did the baked chart / twin doc / cached payload update too? A caption edit doesn't regenerate the chart (step 9). |
 
 ## How to apply

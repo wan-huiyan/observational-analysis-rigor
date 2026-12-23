@@ -25,7 +25,7 @@ reshaped yourself and saved under a new name.
 Google Trends is computed from a sample, so two downloads of the same query can differ by a
 few points. A small gap is not evidence of anything.
 
-1. Download the query twice, on different days, and note the largest gap between the two.
+1. Download the query twice from trends.google.com (by browser, automated if you have it), on different days, and note the largest gap between the two.
 2. Pass that gap as `--noise`. Differences inside it are reported as "cannot tell".
 
 ```bash

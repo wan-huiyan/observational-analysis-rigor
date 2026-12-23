@@ -23,6 +23,17 @@ data, especially when the source needs a browser, an API key or a login. The inv
 data looks right (column names, value ranges, seasonal shape) and is numerically wrong,
 and every number computed from it is wrong too.
 
+## When this applies
+
+A repository holds CSV, JSON or Excel files from outside sources (weather, search trends, economic or
+public data); an agent or an automated process committed them; nothing says where they came from;
+the user asks to verify or document a source; or you are picking up someone's project and find data
+files.
+
+**Real data has traceable provenance.** If you cannot trace how a file got into the repository, treat
+it as unverified until you have checked it. Checking takes minutes; analysis built on invented data
+wastes weeks.
+
 ## Two rules
 
 1. **Never replace or overwrite a data file.** Not on a mismatch, not with a "real" copy,
