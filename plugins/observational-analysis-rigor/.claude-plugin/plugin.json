@@ -1,0 +1,19 @@
+{
+  "name": "observational-analysis-rigor",
+  "version": "2.0.0",
+  "description": "Nine checks before you say people who do X convert more: leaks, mix effects, reversed timing and other traps in observational data",
+  "author": {
+    "name": "wan-huiyan",
+    "url": "https://github.com/wan-huiyan"
+  },
+  "repository": "https://github.com/wan-huiyan/observational-analysis-rigor",
+  "license": "MIT",
+  "keywords": [
+    "observational-analysis",
+    "causal-inference",
+    "data-leakage",
+    "simpsons-paradox",
+    "point-in-time",
+    "data-provenance"
+  ]
+}

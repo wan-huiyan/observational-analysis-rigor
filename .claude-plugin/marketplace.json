@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-observational-analysis-rigor",
+  "description": "Single-plugin marketplace for observational-analysis-rigor.",
+  "owner": {
+    "name": "wan-huiyan"
+  },
+  "plugins": [
+    {
+      "name": "observational-analysis-rigor",
+      "source": "./plugins/observational-analysis-rigor",
+      "description": "Nine checks before you say people who do X convert more: leaks, mix effects, reversed timing and other traps in observational data",
+      "version": "2.0.0"
+    }
+  ]
+}
