@@ -1,0 +1,14 @@
+{
+  "skill_name": "observational-analysis-rigor",
+  "version": "2.0.0",
+  "triggers": [
+    { "id": "t1", "prompt": "Users who invite a teammate convert at 3x the rate. Can we say inviting drives conversion?", "should_trigger": true },
+    { "id": "t2", "prompt": "Check this cohort analysis before I send it: repeat buyers who use the app spend more", "should_trigger": true },
+    { "id": "t3", "prompt": "Why does our low-score bucket beat the high-score bucket on the funnel chart?", "should_trigger": true },
+    { "id": "t4", "prompt": "Is this data file in data/ real, or did an agent make it up?", "should_trigger": true },
+    { "id": "t5", "prompt": "Does do A and B together beat the sum of their parts for retention?", "should_trigger": true },
+    { "id": "t6", "prompt": "Write a unit test for this date parsing function", "should_trigger": false },
+    { "id": "t7", "prompt": "Design a randomised A/B test for the new checkout button", "should_trigger": false },
+    { "id": "t8", "prompt": "Make the dashboard header sticky on scroll", "should_trigger": false }
+  ]
+}

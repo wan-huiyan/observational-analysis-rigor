@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      # The description gate, the example and the provenance checker are Python.
+      - name: Use Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Skill description cap gate
+        run: python3 scripts/check_skill_descriptions.py . --no-color --triggers
+
+      - name: Leak gate (generic client and personal identifiers)
+        run: bash scripts/leak_scan.sh .
+
+      - name: Run tests
+        run: npm test
