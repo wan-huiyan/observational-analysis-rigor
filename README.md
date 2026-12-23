@@ -20,8 +20,8 @@ for leaks, mix effects and reversed timing before a finding reaches anyone.
 
 ## What check 3 looks like
 
-UC Berkeley graduate admissions, 1973 (public data). Pooled, men are admitted far more often. Split
-by department, that gap goes away:
+UC Berkeley graduate admissions, 1973, the six largest departments (public data). Pooled, men are
+admitted far more often. Split by department, that gap goes away:
 
 ```text
 men    1198 of 2691 admitted =  44.5%
@@ -29,6 +29,7 @@ women   557 of 1835 admitted =  30.4%
 gap (men minus women) = +14.2 points
 women's admission rate is higher in 4 of 6 departments: A, B, D, F
 common odds ratio (Mantel-Haenszel) = 0.90  (95% interval 0.77 to 1.06)
+same department mix for both: men 38.7%, women 43.0%, gap -4.3 points  (95% interval -7.9 to -0.7)
 4. Does one department carry that result? Leave department A out
 same-mix gap = -0.1 points  (95% interval -4.1 to +3.9)
 ```
