@@ -15,13 +15,16 @@ certificates are always verified. Standard library only.
 import argparse
 import csv
 import http.client
+import io
 import json
 import math
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from decimal import Decimal, InvalidOperation
 
 MATCHES, DIFFERS, CANNOT_TELL = 0, 1, 3
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
@@ -119,11 +122,10 @@ def parse_json(text, json_path, label):
 
 
 def parse_csv(text, label):
-    lines = text.splitlines(keepends=True)
-    while lines and lines[0].startswith("#"):
-        lines.pop(0)
+    while text.startswith("#"):
+        text = text.partition("\n")[2]
     try:
-        table = [r for r in csv.reader(lines, strict=True) if r]
+        table = [r for r in csv.reader(io.StringIO(text, newline=""), strict=True) if r]
     except csv.Error as exc:
         raise CannotTell(f"{label} is not valid CSV: {exc}") from exc
     if not table:
@@ -164,19 +166,26 @@ def index(rows, keys, label):
 
 def compare_cell(local, source, tolerance, noise):
     """'same', 'blank', 'unconfirmed' or 'differs'."""
+    local, source = ("" if v.lower() == "nan" else v for v in (local, source))
     if local == source:
         return "same" if local else "blank"
     if not source:
         return "unconfirmed"
+    if any(re.match(r"[+-]?0\d", v) for v in (local, source)):
+        return "differs"  # a leading zero marks a code (a postcode, an id), not a number
     try:
-        gap = abs(float(local) - float(source))
-    except ValueError:
+        a, b = Decimal(local), Decimal(source)
+        gap = abs(a - b)
+    except InvalidOperation:
         return "differs"
-    if not math.isfinite(gap):
+    if not gap.is_finite():
         return "differs"
-    if gap <= tolerance * (1 + 1e-9) + 1e-12:
+    # Rounding allowance for decimals, relative to their size. Whole numbers get none.
+    whole = a == a.to_integral_value() and b == b.to_integral_value()
+    slack = 0 if whole else max(abs(a), abs(b)) * Decimal("1e-12")
+    if gap <= Decimal(repr(tolerance)) + slack:
         return "same"
-    if noise is not None and gap <= noise * (1 + 1e-9):
+    if noise is not None and gap <= Decimal(repr(noise)) + slack:
         return "unconfirmed"
     return "differs"
 
@@ -230,12 +239,16 @@ def compare(args):
     if absent:
         notes.append(f"rows not in the source copy: {len(absent)}, first: {', '.join(absent[0])}")
 
+    unlisted = [key for key in source if key not in local]
+    if unlisted:
+        notes.append(f"source rows not in the file: {len(unlisted)}, first: {', '.join(unlisted[0])}")
+
     if differences:
         return DIFFERS, notes
     if unconfirmed or not confirmed:
         return CANNOT_TELL, notes
-    if absent and not args.spot_check:
-        notes.append("the source copy does not cover the whole file; use --spot-check if that is intended")
+    if (absent or unlisted) and not args.spot_check:
+        notes.append("the file and the source copy do not cover the same rows; use --spot-check if that is intended")
         return CANNOT_TELL, notes
     if args.spot_check and checked < args.min_rows:
         notes.append(f"a spot check needs at least {args.min_rows} rows in common (--min-rows)")
@@ -260,7 +273,7 @@ def main(argv=None):
     ap.add_argument("--value", action="append", help="column to compare (default: every other column)")
     ap.add_argument("--tolerance", type=non_negative, default=0.0, help="largest gap that still counts as equal")
     ap.add_argument("--noise", type=non_negative, help="for sampled sources: larger gaps than --tolerance but no larger than this are 'cannot tell'")
-    ap.add_argument("--spot-check", action="store_true", help="the source copy covers only part of the file, on purpose")
+    ap.add_argument("--spot-check", action="store_true", help="the file and the source copy cover different rows, on purpose; compare the ones they share")
     ap.add_argument("--min-rows", type=int, default=10, help="fewest rows in common for a spot check (default 10)")
     ap.add_argument("--json-path", help="dot path to the table inside a JSON file, e.g. daily")
     ap.add_argument("--reference-json-path", help="the same for the source, if it differs")

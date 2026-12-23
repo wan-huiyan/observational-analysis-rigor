@@ -79,7 +79,8 @@ python3 <skill folder>/scripts/check_provenance.py data/file.csv \
 | 1 | differs | at least one value disagrees; the rows are listed |
 | 3 | cannot tell | failed fetch, certificate error, empty, damaged or cut-short file, missing columns or rows, blank source values, or gaps inside the `--noise` band |
 
-`--spot-check` compares only a window of the file (at least 10 rows in common). `--json-path daily`
+`--spot-check` is for a file and a source copy that cover different rows on purpose: it compares
+the rows they share (at least 10). `--json-path daily`
 reads a table held inside a JSON reply. See [references/sources.md](references/sources.md) for
 what to expect from particular sources: tolerances, sampled sources and what to download.
 

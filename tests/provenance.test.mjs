@@ -58,6 +58,10 @@ describe("matches", () => {
   it("a deliberate window with --spot-check", async () => {
     await expect(MATCHES, csv(TWELVE), csv(TWELVE.slice(0, 10)), ["--spot-check"]);
   });
+  it("the same decimal written with float noise, and an unusual line separator inside a value", async () => {
+    await expect(MATCHES, "day,temp\nd1,0.3\n", "day,temp\nd1,0.30000000000000004\n");
+    await expect(MATCHES, "day,temp\nd1,a\u2028b\n", "day,temp\nd1,a\u2028b\n");
+  });
   it("columnar JSON inside a section, and a CSV header comment", async () => {
     const data = write("h.csv", "# Source: synthetic\n" + csv([1, 2]));
     const ref = write("h.json", JSON.stringify({ daily: { day: ["d1", "d2"], temp: [1.0, 2.0] } }));
@@ -81,6 +85,13 @@ describe("differs", () => {
   it("a gap larger than the noise band", async () => {
     await expect(DIFFERS, csv([10, 20]), csv([10, 29]), ["--noise", "3"]);
   });
+  for (const [label, local, source] of [
+    ["very small numbers", "1e-13", "9e-13"],
+    ["long whole numbers one apart", "9007199254740993", "9007199254740992"],
+    ["a code that lost its leading zero", "2134", "02134"],
+  ]) {
+    it(label, async () => { await expect(DIFFERS, `day,temp\nd1,${local}\n`, `day,temp\nd1,${source}\n`); });
+  }
   it("a blank in the file where the source has a value", async () => {
     await expect(DIFFERS, "day,temp\nd1,\n", csv([1]));
   });
@@ -98,6 +109,8 @@ describe("cannot tell", () => {
     ["source cut inside a row", good, "day,temp\nd1,1.5\nd2"],
     ["source cut inside a quote", good, 'day,temp\nd1,"1.5'],
     ["source cut between rows", good, csv(TWELVE.slice(0, 5))],
+    ["file cut between rows", csv(TWELVE.slice(0, 5)), good],
+    ["nothing but NaN", "day,temp\nd1,NaN\n", "day,temp\nd1,NaN\n"],
     ["no rows in common", good, "day,temp\nz1,1\n"],
     ["missing column", good, "day,other\nd1,1\n"],
     ["repeated key", good, "day,temp\nd1,1\nd1,2\n"],
