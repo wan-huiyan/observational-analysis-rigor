@@ -9,7 +9,7 @@ description: |
   "95% never move" is used as a baseline; a per-stage cohort takes each entity's first row in a
   daily panel and the effect comes out flipped or null.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # A snapshot "currently in state X" cohort censors its own outcome — use ever-entered-X from history

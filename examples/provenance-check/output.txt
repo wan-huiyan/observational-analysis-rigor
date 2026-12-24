@@ -1,0 +1,31 @@
+#   file is  checker says  what the file is
+1   genuine  matches       weather, saved from one download, compared with a second download
+2   genuine  matches       the same, with a comment line, columns reordered and extra zeros
+3   genuine  matches       weather rounded to whole degrees
+4   genuine  differs       GDP as published in January 2024, compared with the figures of December 2026
+5   genuine  differs       GDP rounded to one decimal
+6   genuine  differs       price index re-based to January 2022 = 100
+7   genuine  cannot tell   price index, 2023 rows only
+8   genuine  matches       price index, 2023 rows only, run with --spot-check
+9   genuine  cannot tell   population as CSV, compared with the World Bank's own JSON reply
+10  genuine  matches       population as CSV, compared with that reply reshaped to CSV
+11  fake     differs       a made-up price series on the right dates
+12  fake     differs       three real price values raised by 0.8
+13  fake     differs       real GDP values moved one quarter later
+14  fake     differs       another city's weather under this city's name
+15  fake     matches       one day's temperature raised by 0.4
+16  fake     cannot tell   six made-up months added after the real ones
+17  fake     cannot tell   six real months deleted
+18  fake     cannot tell   a made-up column added beside the real one
+19  fake     matches       the same, and only the real column is checked
+20  fake     differs       two countries' population figures swapped
+
+checks on planted files: 10
+  caught (differs)        5
+  missed (matches)        2
+  cannot tell             3
+
+checks on genuine files: 10
+  cleared (matches)       5
+  false alarms (differs)  3
+  cannot tell             2

@@ -1,6 +1,6 @@
 {
   "skill_name": "observational-analysis-rigor",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "triggers": [
     { "id": "t1", "prompt": "Users who invite a teammate convert at 3x the rate. Can we say inviting drives conversion?", "should_trigger": true },
     { "id": "t2", "prompt": "Check this cohort analysis before I send it: repeat buyers who use the app spend more", "should_trigger": true },

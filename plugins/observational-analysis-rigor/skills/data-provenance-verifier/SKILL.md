@@ -8,7 +8,7 @@ description: |
   data/ directory with no clear provenance; or when asked to add a .provenance.md file or record
   where data came from. Answers matches, differs or cannot tell; never overwrites a data file.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Data provenance verifier

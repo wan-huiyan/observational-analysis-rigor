@@ -1,0 +1,37 @@
+{
+  "gdp_as_of_2024-01-25.csv": {
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-01-01&coed=2023-07-01&vintage_date=2024-01-25",
+    "downloaded": "2026-12-24",
+    "sha256": "f2a4c2ca8e2eb92ab3a141d1ff5de4d41ad330b43c6c7d694e0d7dd3f24f8495"
+  },
+  "gdp_as_of_2026-12-01.csv": {
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&cosd=2020-01-01&coed=2023-07-01&vintage_date=2026-12-01",
+    "downloaded": "2026-12-24",
+    "sha256": "6be4116fdd5de3d420ca3b508fa8f0eba1c11ba6339ef614e53fe08cbca78494"
+  },
+  "cpi.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2022-01-01&coed=2023-12-01",
+    "downloaded": "2026-12-24",
+    "sha256": "ec52349625fb6c5f4176791d8c3861b64da51b74f6a1fc5c3c0dd52f8c9096c0"
+  },
+  "population.json": {
+    "url": "https://api.worldbank.org/v2/country/ISL;NZL/indicator/SP.POP.TOTL?date=2000:2022&format=json&per_page=100",
+    "downloaded": "2026-12-24",
+    "sha256": "d17bf4ad669c323724e99a3f1344a6d6cc18313036f898b4013eaba764372b73"
+  },
+  "weather_first.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?start_date=2023-06-01&end_date=2023-06-30&daily=temperature_2m_mean&timezone=UTC&latitude=51.48&longitude=-0.45",
+    "downloaded": "2026-12-24",
+    "sha256": "f9c9012846662159d6cf1aa8e495649fe319693e7ea2118827068ffeed60880b"
+  },
+  "weather_second.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?start_date=2023-06-01&end_date=2023-06-30&daily=temperature_2m_mean&timezone=UTC&latitude=51.48&longitude=-0.45",
+    "downloaded": "2026-12-24",
+    "sha256": "1e69106434031812dee1770e53dc658f7e6e6c5c6bea00287ba4b61d6f4b8e0f"
+  },
+  "weather_other_place.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?start_date=2023-06-01&end_date=2023-06-30&daily=temperature_2m_mean&timezone=UTC&latitude=55.95&longitude=-3.19",
+    "downloaded": "2026-12-24",
+    "sha256": "9123984219443cabbc56e53a5e91f83bb0964b62d730760e1dba3de741c90101"
+  }
+}

@@ -8,7 +8,7 @@ description: |
   Also when one covariate's importance or weight is near 1.0 and dominates everything, or someone
   says "it makes no sense that X is the top driver of X".
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # A target-leakage guard that excludes `c != target` still leaks TRANSFORMS of the target

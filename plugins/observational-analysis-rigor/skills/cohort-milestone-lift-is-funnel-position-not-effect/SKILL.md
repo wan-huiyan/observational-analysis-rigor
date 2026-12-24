@@ -10,7 +10,7 @@ description: |
   turning an early-stage lift into "prioritize this segment" ("these leads convert best, focus on
   them", "but doesn't that product only take a few?").
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # A late-funnel milestone cohort's raw "lift" is funnel position and composition, not effect

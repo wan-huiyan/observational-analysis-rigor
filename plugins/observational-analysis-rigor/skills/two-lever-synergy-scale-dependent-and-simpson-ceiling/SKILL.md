@@ -7,7 +7,7 @@ description: |
   baseline", on a 2x2 of a binary outcome (convert, retain, click). The verdict can flip with the
   scale (probability or odds) and with pooling across a stratum near its rate ceiling.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Two-lever synergy is scale-dependent — and a pooled DiD can hide a Simpson ceiling

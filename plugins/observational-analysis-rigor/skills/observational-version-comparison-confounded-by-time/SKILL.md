@@ -8,7 +8,7 @@ description: |
   / better" from logs; a stakeholder asks "is the new model performing better?"; re-scoring the same
   cohort with a newer model, or the new model's top bucket converts at 100%.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Observational version/config comparison is confounded by time

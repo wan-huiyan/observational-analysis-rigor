@@ -11,7 +11,7 @@ description: |
   VERIFYING a shipped "N times more likely if they do Y AFTER event X" claim; (6) the anchor is a
   rewritable milestone date that may postdate the outcome.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # A funnel "lever" must survive a de-leaked forward-gap test, or it is only a predictor
