@@ -11,7 +11,7 @@ description: |
   feature is about to be rejected; a candidate feature has no history table (age, tenure, account
   state); or status codes are bucketed in a point-in-time reconstruction.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Measure snapshot→PIT leak rate as "history changes after target_date"

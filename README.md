@@ -109,6 +109,20 @@ In [20 checks on 17 files built from public data](examples/provenance-check/READ
 planted files caught 5, missed 2 and could not tell on 3. Of 10 checks on genuine files, 3 said
 "differs": a revised series, a rounded copy and a re-based index. So "differs" is a reason to look, not proof.
 
+## With and without the skill
+
+Two questions on invented figures: should budget move to the lead source with the higher close rate (no: the gap comes
+from the regions each source covers), and should a subject line that won a random test go to everyone (yes)? Three runs
+each, marked blind, out of 11:
+
+| Model | With the skill | Without |
+|---|---|---|
+| Opus 5.6 | 11.0 | 10.3 |
+| Sonnet 5.6 | 10.8 | 10.7 |
+
+Close to a tie: current models spot this trap without help. The other checks were not tested this way.
+[Task, answers and scores](proof/with-and-without/).
+
 ## Limits
 
 - Much of the method assumes you can query event history, not only today's snapshot.

@@ -14,7 +14,7 @@ description: |
   different code ("the error is bigger than the effect"), or when building a judge or linter that
   checks an output against its input.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Finding verification: re-derive it three ways

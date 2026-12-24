@@ -15,7 +15,7 @@ description: |
   stable across a threshold sweep, defining "our differentiator". Sister skills and reference files go
   deeper on each check.
 author: wan-huiyan + Claude Code
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Observational analysis rigor — the validity gate
@@ -26,6 +26,10 @@ surprising but wrong** — a pooled rate that is really a mix, a "lift" that is 
 a "do X → they convert" that is reverse-causation. These survive a novelty check (they *look*
 new) and a single sleepy read (the number is real; the *interpretation* is the bug), and ship.
 Each step below defends against one specific, recurring way that happens.
+
+**First check: were the groups assigned at random?** If they were (an A/B test, a random split), skip the
+protocol. Check that the split really was random and the sample sizes look right, then report the
+difference with its range. Treat any split into segments as something to test next, not as a finding.
 
 Run the steps **in order** — a leak invalidates a de-confound; composition invalidates a raw
 gradient. Clean the cohort, then decompose, then de-confound, then interpret.

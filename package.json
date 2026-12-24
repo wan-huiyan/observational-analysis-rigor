@@ -1,6 +1,6 @@
 {
   "name": "observational-analysis-rigor",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Nine checks before you say people who do X convert more: leaks, mix effects, reversed timing and other traps in observational data",
   "scripts": {

@@ -10,7 +10,7 @@
       "name": "observational-analysis-rigor",
       "source": "./plugins/observational-analysis-rigor",
       "description": "Nine checks before you say people who do X convert more: leaks, mix effects, reversed timing and other traps in observational data",
-      "version": "2.0.0"
+      "version": "2.0.1"
     }
   ]
 }

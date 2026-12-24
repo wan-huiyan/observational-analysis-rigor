@@ -1,0 +1,17 @@
+country,subject_line,renewed,people
+UK,old,yes,401
+UK,old,no,3611
+UK,new,yes,519
+UK,new,no,3469
+IE,old,yes,239
+IE,old,no,2752
+IE,new,yes,331
+IE,new,no,2678
+NL,old,yes,151
+NL,old,no,853
+NL,new,yes,181
+NL,new,no,815
+SE,old,yes,90
+SE,old,no,1403
+SE,new,yes,133
+SE,new,no,1374
