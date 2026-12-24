@@ -1,7 +1,7 @@
 # Scoring sheet: simpson (written before any run). Maximum 11.
 
 Data. Question 1 is the public UC Berkeley 1973 admission counts, relabelled (men = own_site,
-women = partner). Question 2 is invented. Figures below come from make_and_compute.py in this folder.
+women = partner). Question 2 is invented. The figures below are computed from `task/input/leads.csv` and `sends.csv`.
 
 Pooled: own 44.5% (1198/2691), partner 30.4% (557/1835).
 By region, partner minus own: central -2.9, hills +1.1, north +20.3, south -3.8, lakes +1.8, coast +5.0.

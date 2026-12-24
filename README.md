@@ -38,8 +38,8 @@ This is not a clean reversal: women's small lead after adjustment rests on one d
 Full report: [output.txt](examples/berkeley/output.txt). Run it yourself with
 `python3 examples/berkeley/analyze.py` (standard library only; [data source](examples/berkeley/PROVENANCE.md)).
 
-The script is a worked example of checks 3 and 4. It does **not** show that Claude answers better
-with the plugin than without it: that comparison has not been run.
+The script is a worked example of checks 3 and 4. It does **not** show that Claude answers better with the plugin than
+without it. For that, see [With and without the skill](#with-and-without-the-skill): close to a tie.
 
 ## Install
 
@@ -111,7 +111,7 @@ planted files caught 5, missed 2 and could not tell on 3. Of 10 checks on genuin
 
 ## With and without the skill
 
-Two questions on invented figures: should budget move to the lead source with the higher close rate (no: the gap comes
+Two questions, the first on the UC Berkeley admissions counts relabelled as sales leads, the second on invented figures: should budget move to the lead source with the higher close rate (no: the gap comes
 from the regions each source covers), and should a subject line that won a random test go to everyone (yes)? Three runs
 each, marked blind, out of 11:
 

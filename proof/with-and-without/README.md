@@ -13,8 +13,8 @@ Each score is the average of three runs, each marked by two markers. With three 
 - Both sides got the same task and files. The only difference: one side was first told to read `SKILL.md` as of commit `c161bec`, as "a guide for this kind of work, use what helps".
 - The scoring sheet was written before any run. It was written by an agent that had read the skill, so it may favour what the skill looks for.
 - Two Opus 5.6 agents marked the answers without being told which side wrote them. They got the answers in opposite orders.
-- Every run is published here, whichever way it went. An earlier round on a smaller model is left out, because it is no longer the kind of model people use for this.
-- The figures are invented. Question 1 compares two lead sources that were not assigned at random; question 2 is a random split.
+- Every run made with this wording is published here, whichever way it went. A first round is not: its folder was named after the trap, which gave the answer away to both sides (Sonnet 5.6: 10.3 with the skill, 10.7 without; a smaller model: 8.7 and 9.7). A later round on the smaller model was stopped before it was marked.
+- Question 1 compares two lead sources that were not assigned at random. Its figures are the public UC Berkeley 1973 admissions data with new labels. That is a well-known example, so a model may have seen it. Question 2 is a random split with invented figures.
 - After the test, one line was added to the skill: the protocol does not apply when groups were assigned at random. The scores are from before that change.
 
 ## What is in each folder
