@@ -129,7 +129,7 @@ def run():
 def report(results):
     lines = ["#   file is  checker says  what the file is"]
     lines += [f"{i:<3} {truth:<8} {answer:<13} {what}" for i, (truth, what, answer) in enumerate(results, 1)]
-    for truth, heading in (("fake", "planted files"), ("genuine", "genuine files")):
+    for truth, heading in (("fake", "checks on planted files"), ("genuine", "checks on genuine files")):
         answers = [a for t, _, a in results if t == truth]
         counts = {name: answers.count(name) for name in ANSWERS.values()}
         lines.append("")

@@ -20,12 +20,12 @@
 19  fake     matches       the same, and only the real column is checked
 20  fake     differs       two countries' population figures swapped
 
-planted files: 10
+checks on planted files: 10
   caught (differs)        5
   missed (matches)        2
   cannot tell             3
 
-genuine files: 10
+checks on genuine files: 10
   cleared (matches)       5
   false alarms (differs)  3
   cannot tell             2

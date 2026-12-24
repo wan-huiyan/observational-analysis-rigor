@@ -21,16 +21,16 @@ describe("provenance check example", () => {
   it("is summarised correctly in both READMEs", () => {
     const output = readFileSync(join(DIR, "output.txt"), "utf8");
     const count = (block, label) => Number(output.split(block)[1].match(new RegExp(`${label}[^\\n]*?(\\d+)`))[1]);
-    const caught = count("planted files:", "caught");
-    const missed = count("planted files:", "missed");
-    const cleared = count("genuine files:", "cleared");
-    const alarms = count("genuine files:", "false alarms \\(differs\\)");
+    const caught = count("checks on planted files:", "caught");
+    const missed = count("checks on planted files:", "missed");
+    const cleared = count("checks on genuine files:", "cleared");
+    const alarms = count("checks on genuine files:", "false alarms \\(differs\\)");
     const own = readFileSync(join(DIR, "README.md"), "utf8");
     assert.ok(own.includes(`${caught} caught (differs)`) && own.includes(`${cleared} cleared (matches)`));
     assert.ok(own.includes(`${missed} missed (matches)`) && own.includes(`${alarms} false alarms (differs)`));
     const main = readFileSync(join(ROOT, "README.md"), "utf8").replace(/\s+/g, " ");
-    assert.ok(main.includes(`caught ${caught} of 10 planted files, missed ${missed}`), "root README");
-    assert.ok(main.includes(`${alarms} of 10 genuine files`), "root README");
+    assert.ok(main.includes(`planted files caught ${caught}, missed ${missed}`), "root README");
+    assert.ok(main.includes(`Of 10 checks on genuine files, ${alarms} said`), "root README");
   });
 
   it("refuses to run on a source file that is not the recorded download", () => {

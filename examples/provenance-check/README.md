@@ -1,14 +1,15 @@
 # Does the data file check catch planted files?
 
-Twenty files built from public data: ten genuine, ten planted. Each was run once through
-`check_provenance.py` against a saved copy of its source. The script is deterministic, so a
-second run prints the same table.
+Twenty checks on 17 files built from public data: 10 checks on 8 genuine files and 10 on 9
+planted files (three files are checked twice, with other options or another copy of the source).
+Each check was run once through `check_provenance.py`. The script is deterministic, so a second
+run prints the same table.
 
 ```bash
 python3 run.py        # offline, standard library only
 ```
 
-| | Planted (10) | Genuine (10) |
+| | Checks on planted files (10) | Checks on genuine files (10) |
 |---|---|---|
 | Right answer | 5 caught (differs) | 5 cleared (matches) |
 | Wrong answer | 2 missed (matches) | 3 false alarms (differs) |
@@ -40,7 +41,7 @@ be reshaped to CSV first.
 
 - It tests the script, not whether Claude uses the skill well.
 - The planted files were written by the same people who keep the script, with its rules in view.
-  Twenty chosen cases are not a catch rate.
+  Twenty chosen checks are not a catch rate.
 - Google Trends, the sampled source where invented data is most likely, is left out: getting a
   genuine download needs a browser.
 - `--url` is not used here. `tests/provenance.test.mjs` runs it against a local server.

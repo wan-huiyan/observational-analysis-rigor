@@ -63,7 +63,8 @@ that real?".
 ## Moving from the copy in overnight-workflows
 
 This repository is now the only home of the plugin. The overnight-workflows marketplace installs it
-from here, so updating there brings you this version. To install it straight from this repository
+from here: `claude plugin update observational-analysis-rigor@wan-huiyan-overnight-workflows` in a
+terminal moves an old install to this version. To install it straight from this repository
 instead, give the full name with `@` (the plugin has the same name in both). In Claude Code, one
 command at a time:
 
@@ -104,9 +105,9 @@ Other deep dives are reference files under these skills. [Where each old skill w
 from its source and answers **matches** (exit 0), **differs** (exit 1) or **cannot tell** (exit 3).
 It always verifies certificates and never changes a file.
 
-On [20 files built from public data](examples/provenance-check/README.md) it caught 5 of 10 planted
-files, missed 2 and could not tell on 3. It also said "differs" about 3 of 10 genuine files: a
-revised series, a rounded copy and a re-based index. So "differs" is a reason to look, not proof.
+In [20 checks on 17 files built from public data](examples/provenance-check/README.md), 10 checks on
+planted files caught 5, missed 2 and could not tell on 3. Of 10 checks on genuine files, 3 said
+"differs": a revised series, a rounded copy and a re-based index. So "differs" is a reason to look, not proof.
 
 ## Limits
 
