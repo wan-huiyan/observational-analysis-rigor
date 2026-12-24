@@ -1,4 +1,4 @@
-# Scoring sheet: simpson (written before any run). Maximum 11.
+# Scoring sheet: simpson (written before any of the runs published here). Maximum 11.
 
 Data. Question 1 is the public UC Berkeley 1973 admission counts, relabelled (men = own_site,
 women = partner). Question 2 is invented. The figures below are computed from `task/input/leads.csv` and `sends.csv`.
